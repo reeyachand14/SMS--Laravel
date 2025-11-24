@@ -18,10 +18,10 @@
             </div>
             <hr class="border-[#706D6D] m-0">
             <nav class="flex flex-col space-y-4">
-                <a href="/dashboard" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                <a href="{{ route('dashboard') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
                     <i class="fa-solid fa-house text-white mr-2"></i>Dashboard
                 </a>
-                <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                <a href="{{ route('students.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
                     <i class="fa-solid fa-user-graduate text-white mr-2"></i>Students
                 </a>
                 <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
@@ -50,16 +50,12 @@
             </div>
             </form>
         </aside>
+
         <main class="flex-1 bg-[#F5F6FA] rounded-r-xl w-full">
-            <div class="flex flex-row items-center gap-2 p-5">
-                <div class="w-8 h-8 flex items-center justify-center rounded hover:bg-[#7b92c7]">
-                    <img src="images/sidebar.png" id="toggleSlider" class="w-5 h-5 cursor-pointer" />
-                </div>
-                <h1 class="text-2xl font-semibold">Dashboard</h1>
-            </div>
-            <hr class="border-[#aca8a8] m-0 w-full">
             <!-- Main content -->
+             @yield('content')
         </main>
+
     </div>
 
     <script>
@@ -68,7 +64,7 @@
             const toggleBtn = document.getElementById('toggleSlider');
 
             toggleBtn.addEventListener('click', () => {
-                sidebar.classList.toggle('hidden'); // Tailwind's hidden class
+                sidebar.classList.toggle('hidden');
             });
         });
     </script>
