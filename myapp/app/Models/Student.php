@@ -12,14 +12,12 @@ class Student extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'email',
-        'student_id',
-        'phone',
+        'student_code',
+        'first_name',
+        'last_name',
         'date_of_birth',
+        'email',
+        'phone',
         'address',
-        'course',
-        'enrollment_date',
-        'status',
     ];
 }

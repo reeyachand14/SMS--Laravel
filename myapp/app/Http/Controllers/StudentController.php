@@ -34,7 +34,6 @@ class StudentController extends Controller
     {
         //
         $data=$request->all();
-        $data['status'] = $request->has('status') ? 1 : 0;
         Student::create($data);
         return redirect()->route('students.index')->with('success', 'Student created successfully.');
     }

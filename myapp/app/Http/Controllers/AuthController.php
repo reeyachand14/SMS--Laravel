@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth; 
 // use Illuminate\Container\Attributes\Auth;
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -41,18 +42,18 @@ class AuthController extends Controller
 
     public function signupSubmit(Request $request)
     {
-        // Validation logic here
+
         $request->validate([
-            'username' => 'required|string|max:255|unique:users,username',
+            'username' => 'required|string|unique:users,username',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed',
+            'password' => 'required|min:6',
         ]);
 
-        // User creation logic here
-        \App\Models\User::create([
+
+        User::create([
             'username' => $request->username,
-            'email' => $request->email,
-            'password' => bcrypt($request->password),
+            'email'    => $request->email,
+            'password' => $request->password, // gets auto-hashed
         ]);
 
         return redirect()->route('login')->with('success', 'Account created successfully. Please login.');
@@ -61,6 +62,9 @@ class AuthController extends Controller
     // logout function
     public function logout(Request $request)
     {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->intended('login');
     }

@@ -2,7 +2,7 @@
 @section('content')
     <div class="flex flex-row items-center gap-2 p-5">
         <div class="w-8 h-8 flex items-center justify-center rounded hover:bg-[#7b92c7]">
-            <img src="images/sidebar.png" id="toggleSlider" class="w-5 h-5 cursor-pointer" />
+            <img src="{{asset('images/sidebar.png')}}" id="toggleSlider" class="w-5 h-5 cursor-pointer" />
         </div>
         <h1 class="text-2xl font-semibold">Student</h1>
     </div>
@@ -15,13 +15,32 @@
         <div class="grid grid-cols-2 gap-4">
 
             <div>
-                <label class="block font-medium mb-1">Full Name</label>
-                <input type="text" name="name" class="w-full border border-gray-300 p-2 rounded" required>
+                <label class="block font-medium mb-1">Student ID</label>
+                <input type="text" name="student_code" class="w-full border border-gray-300 p-2 rounded" required>
             </div>
 
             <div>
-                <label class="block font-medium mb-1">Student ID</label>
-                <input type="text" name="student_id" class="w-full border border-gray-300 p-2 rounded" required>
+                <label class="block font-medium mb-1">First Name</label>
+                <input type="text" name="first_name" class="w-full border border-gray-300 p-2 rounded" required>
+            </div>
+
+            <div>
+                <label class="block font-medium mb-1">Last Name</label>
+                <input type="text" name="last_name" class="w-full border border-gray-300 p-2 rounded" required>
+            </div>
+
+            <div>
+                <label class="block font-medium mb-1">Gender</label>
+                <select name="gender" class="w-full border border-gray-300 p-2 rounded" required>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-medium mb-1">Date of Birth</label>
+                <input type="date" name="date_of_birth" class="w-full border border-gray-300 p-2 rounded" required>
             </div>
 
             <div>
@@ -35,27 +54,8 @@
             </div>
 
             <div>
-                <label class="block font-medium mb-1">Date of Birth</label>
-                <input type="date" name="date_of_birth" class="w-full border border-gray-300 p-2 rounded" required>
-            </div>
-
-            <div>
                 <label class="block font-medium mb-1">Address</label>
                 <input type="text" name="address" class="w-full border border-gray-300 p-2 rounded" required>
-            </div>
-
-            <div>
-                <label class="block font-medium mb-1">Course</label>
-                <select name="course" class="w-full border border-gray-300 p-2 rounded" required>
-                    <option value="science">Science</option>
-                    <option value="commerce">Commerce</option>
-                    <option value="arts">Arts</option>
-                </select>
-            </div>
-
-            <div>
-                <label class="block font-medium mb-1">Enrollment Date</label>
-                <input type="date" name="enrollment_date" class="w-full border border-gray-300 p-2 rounded" required>
             </div>
 
         </div>
@@ -66,6 +66,5 @@
         </button>
 
     </form>
-        </form>
     </div>
 @endsection

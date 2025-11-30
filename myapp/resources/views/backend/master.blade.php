@@ -10,28 +10,51 @@
 </head>
 
 <body class="min-h-screen">
-    <div class="flex min-h-screen p-1">
-        <aside id="sidebar" class="w-[300px] bg-[#0F3076] text-white flex rounded-l-xl flex-col space-y-6">
+    <div class="flex min-h-screen">
+        <aside id="sidebar" class="w-[280px] bg-[#0F3076] text-white flex flex-col space-y-6">
             <div class="flex items-center pr-6 pl-6 pt-3 space-x-1 m-0">
-                <img src="images/New Project.png" alt="Logo" class="w-20 h-20 m-0 gap-x-2" />
+                <img src="{{asset('images/New Project.png')}}" alt="Logo" class="w-20 h-20 m-0 gap-x-2" />
                 <h1 class="font-semibold text-[55px] text-[#C52633] m-0">ACHS</h1>
             </div>
             <hr class="border-[#706D6D] m-0">
-            <nav class="flex flex-col space-y-4">
-                <a href="{{ route('dashboard') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+            <nav class="flex flex-col space-y-1">
+                <a href="{{ route('dashboard') }}" class="p-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
                     <i class="fa-solid fa-house text-white mr-2"></i>Dashboard
                 </a>
                 <a href="{{ route('students.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
                     <i class="fa-solid fa-user-graduate text-white mr-2"></i>Students
                 </a>
-                <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
-                    <i class="fa-solid fa-book text-white mr-2"></i>Courses</a>
+                <a href="{{ route('teachers.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                    <i class="fa-solid fa-chalkboard-user text-white mr-2"></i>Teachers
+                </a>
+                <div class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-building-columns mr-2"></i>
+                        Academic
+                        <i class="fa-solid fa-angle-right ml-2"></i>
+                    </button>
+                    <div class="dropdown-container hidden flex flex-col">
+                        <a href="{{ route('courses.index') }}" class="pt-3 pb-3 pl-3 pr-3 m-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Courses</a>
+                        <a href="{{ route('subjects.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Subjects</a>
+                    </div>
+                </div>
+                <a href="{{ route('enrollments.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                    <i class="fa-solid fa-user-plus text-white mr-2"></i>Enrollments
+                </a>
                 <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
                     <i class="fa-solid fa-calendar-check text-white mr-2"></i>Attendance
                 </a>
-                <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
-                    <i class="fa-solid fa-chart-line text-white mr-2"></i>Exams & Results
-                </a>
+                <div class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-chart-line text-white mr-2"></i>
+                        Exams & Results
+                        <i class="fa-solid fa-angle-right ml-2"></i>
+                    </button>
+                    <div class="dropdown-container hidden flex flex-col">
+                        <a href="{{ route('exams.index') }}" class="pt-3 pb-3 pl-3 pr-3 m-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Exams</a>
+                        <a href="{{ route('results.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Results</a>
+                    </div>
+                </div>
                 <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
                     <i class="fa-solid fa-file-lines text-white mr-2"></i>Reports
                 </a>
@@ -51,7 +74,7 @@
             </form>
         </aside>
 
-        <main class="flex-1 bg-[#F5F6FA] rounded-r-xl w-full">
+        <main class="flex-1 bg-[#fcfcff] rounded-r-xl w-full">
             <!-- Main content -->
              @yield('content')
         </main>
@@ -65,6 +88,14 @@
 
             toggleBtn.addEventListener('click', () => {
                 sidebar.classList.toggle('hidden');
+            });
+        });
+
+        const dropdown = document.querySelectorAll(".dropdown-btn");
+        dropdown.forEach(btn => {
+            btn.addEventListener("click", () => {
+            const container = btn.nextElementSibling;
+            container.classList.toggle("hidden");
             });
         });
     </script>

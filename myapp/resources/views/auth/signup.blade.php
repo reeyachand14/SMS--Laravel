@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login</title>
+  <title>Signup</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -28,7 +28,7 @@
     <div class="bg-[#0F3076] rounded-xl p-5 w-[75%] flex flex-col items-center justify-center mx-auto">
 
       <h2 class="text-white text-3xl font-semibold mb-4">
-        Log In
+        Sign Up
       </h2>
       
 <!-- Display error message if any -->

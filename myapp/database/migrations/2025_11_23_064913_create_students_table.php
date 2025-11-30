@@ -13,15 +13,14 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('student_id')->unique();
+            $table->string('student_code')->unique()->nullable();
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->enum('gender', ['male', 'female', 'other']);
+            $table->date('date_of_birth');
             $table->string('email');
             $table->string('phone');
-            $table->date('date_of_birth');
             $table->string('address');
-            $table->enum('course', ['science', 'commerce', 'arts']);
-            $table->date('enrollment_date');
-            $table->boolean('status');
             $table->timestamps();
         });
     }
