@@ -17,6 +17,7 @@ class Subject extends Model
         'credit_hours',
         'teacher_id',
     ];
+    
     public function course()
     {
         return $this->belongsTo(Course::class, 'course_id');

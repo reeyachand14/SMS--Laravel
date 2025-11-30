@@ -33,11 +33,11 @@
                 @foreach($subjects as $subject)
                 <tr>
                     <td class="py-2 px-4 border-b border-gray-200">{{ $subject->id }}</td>
-                    <td class="py-2 px-4 border-b border-gray-200">{{ $subject->course_id }}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">{{ $subject->course->course_code }}</td>
                     <td class="py-2 px-4 border-b border-gray-200">{{ $subject->subject_name }}</td>
                     <td class="py-2 px-4 border-b border-gray-200">{{ $subject->subject_code }}</td>
                     <td class="py-2 px-4 border-b border-gray-200">{{ $subject->credit_hours }}</td>
-                    <td class="py-2 px-4 border-b border-gray-200">{{ $subject->teacher_id }}</td>
+                    <td class="py-2 px-4 border-b border-gray-200">{{ $subject->teacher->teacher_id }}</td>
                     <td class="py-2 px-4 border-b border-gray-200">
                     </td>
                 </tr>

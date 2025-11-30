@@ -14,7 +14,9 @@ class SubjectController extends Controller
      */
     public function index()
     {
+        // $subjects = Subject::all();
         $subjects = Subject::with(['course', 'teacher'])->get();
+        // dd($subjects);
         return view('backend.subject.index', compact('subjects'));
     }
 

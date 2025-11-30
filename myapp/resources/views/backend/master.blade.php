@@ -11,6 +11,15 @@
 
 <body class="min-h-screen">
     <div class="flex min-h-screen">
+        @php
+        $isAcademicActive =
+        request()->routeIs('courses.*') ||
+        request()->routeIs('subjects.*');
+
+        $isExamActive =
+        request()->routeIs('exams.*') ||
+        request()->routeIs('results.*');
+        @endphp
         <aside id="sidebar" class="w-[280px] bg-[#0F3076] text-white flex flex-col space-y-6">
             <div class="flex items-center pr-6 pl-6 pt-3 space-x-1 m-0">
                 <img src="{{asset('images/New Project.png')}}" alt="Logo" class="w-20 h-20 m-0 gap-x-2" />
@@ -18,41 +27,41 @@
             </div>
             <hr class="border-[#706D6D] m-0">
             <nav class="flex flex-col space-y-1">
-                <a href="{{ route('dashboard') }}" class="p-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                <a href="{{ route('dashboard') }}" class="p-3 ml-2 mr-2 {{ request()->routeIs('dashboard') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl">
                     <i class="fa-solid fa-house text-white mr-2"></i>Dashboard
                 </a>
-                <a href="{{ route('students.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                <a href="{{ route('students.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 {{ request()->routeIs('students.*') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl">
                     <i class="fa-solid fa-user-graduate text-white mr-2"></i>Students
                 </a>
-                <a href="{{ route('teachers.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                <a href="{{ route('teachers.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 {{ request()->routeIs('teachers.*') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl">
                     <i class="fa-solid fa-chalkboard-user text-white mr-2"></i>Teachers
                 </a>
-                <div class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
-                    <button class="dropdown-btn">
+                <div class=" ml-2 mr-2 rounded-xl">
+                    <button class="dropdown-btn w-full hover:bg-[#284381] p-3 rounded-xl flex items-center">
                         <i class="fa-solid fa-building-columns mr-2"></i>
                         Academic
                         <i class="fa-solid fa-angle-right ml-2"></i>
                     </button>
-                    <div class="dropdown-container hidden flex flex-col">
-                        <a href="{{ route('courses.index') }}" class="pt-3 pb-3 pl-3 pr-3 m-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Courses</a>
-                        <a href="{{ route('subjects.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Subjects</a>
+                    <div class="dropdown-container {{ $isAcademicActive ? '' : 'hidden' }} flex flex-col">
+                        <a href="{{ route('courses.index') }}" class="pt-3 pb-3 pl-3 pr-3 m-2 {{ request()->routeIs('courses.*') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Courses</a>
+                        <a href="{{ route('subjects.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 {{ request()->routeIs('subjects.*') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Subjects</a>
                     </div>
                 </div>
-                <a href="{{ route('enrollments.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
+                <a href="{{ route('enrollments.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 {{ request()->routeIs('enrollments.*') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl">
                     <i class="fa-solid fa-user-plus text-white mr-2"></i>Enrollments
                 </a>
                 <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
                     <i class="fa-solid fa-calendar-check text-white mr-2"></i>Attendance
                 </a>
-                <div class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
-                    <button class="dropdown-btn">
+                <div class="ml-2 mr-2">
+                    <button class="dropdown-btn w-full hover:bg-[#284381] p-3 rounded-xl flex items-center">
                         <i class="fa-solid fa-chart-line text-white mr-2"></i>
                         Exams & Results
                         <i class="fa-solid fa-angle-right ml-2"></i>
                     </button>
-                    <div class="dropdown-container hidden flex flex-col">
-                        <a href="{{ route('exams.index') }}" class="pt-3 pb-3 pl-3 pr-3 m-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Exams</a>
-                        <a href="{{ route('results.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Results</a>
+                    <div class="dropdown-container {{ $isExamActive ? '' : 'hidden' }} flex flex-col">
+                        <a href="{{ route('exams.index') }}" class="pt-3 pb-3 pl-3 pr-3 m-2 {{ request()->routeIs('exams.*') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Exams</a>
+                        <a href="{{ route('results.index') }}" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 {{ request()->routeIs('results.*') ? 'bg-[#284381]' : 'hover:bg-[#284381]' }} rounded-xl"><i class="fa-solid fa-book text-white mr-2"></i>Results</a>
                     </div>
                 </div>
                 <a href="#" class="pt-3 pb-3 pl-3 pr-3 ml-2 mr-2 hover:bg-[#284381] rounded-xl">
@@ -65,18 +74,18 @@
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <div class="flex justify-center mt-8">
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         class="w-40 bg-[#A22424] text-white py-2 rounded-md hover:bg-[#7A1A1A] transition">
-                            <i class="fa-solid fa-right-from-bracket mr-2 cursor-pointer"></i>Logout
+                        <i class="fa-solid fa-right-from-bracket mr-2 cursor-pointer"></i>Logout
                     </button>
-            </div>
+                </div>
             </form>
         </aside>
 
         <main class="flex-1 bg-[#fcfcff] rounded-r-xl w-full">
             <!-- Main content -->
-             @yield('content')
+            @yield('content')
         </main>
 
     </div>
@@ -94,8 +103,8 @@
         const dropdown = document.querySelectorAll(".dropdown-btn");
         dropdown.forEach(btn => {
             btn.addEventListener("click", () => {
-            const container = btn.nextElementSibling;
-            container.classList.toggle("hidden");
+                const container = btn.nextElementSibling;
+                container.classList.toggle("hidden");
             });
         });
     </script>
