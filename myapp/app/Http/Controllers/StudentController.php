@@ -7,66 +7,54 @@ use App\Models\Student;
 
 class StudentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // SHOW LIST
     public function index()
     {
-        //
+        
         $students = Student::all();
-        // dd($students[0]->name);
         return view('backend.student.index', compact('students'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // SHOW CREATE FORM (also used for edit)
     public function create()
     {
-        //
-        return view('backend.student.create');
+        return view('backend.student.create')->with([
+            'student' => null,
+            'isEdit' => false
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // STORE NEW STUDENT
     public function store(Request $request)
     {
-        //
-        $data=$request->all();
-        Student::create($data);
+        Student::create($request->all());
         return redirect()->route('students.index')->with('success', 'Student created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    // SHOW EDIT FORM → using create.blade.php
+    public function edit($id)
     {
-        //
+        $student = Student::findOrFail($id);
+
+        return view('backend.student.create')->with([
+            'student' => $student,
+            'isEdit' => true
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    // UPDATE STUDENT
+    public function update(Request $request, $id)
     {
-        //
+        $student = Student::findOrFail($id);
+        $student->update($request->all());
+
+        return redirect()->route('students.index')->with('success', 'Student updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    // DELETE STUDENT
+    public function destroy($id)
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        Student::findOrFail($id)->delete();
+        return redirect()->route('students.index')->with('success', 'Student deleted successfully.');
     }
 }

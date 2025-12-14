@@ -2,76 +2,81 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Exam;
-use Illuminate\Http\Request;
 use App\Models\Result;
 use App\Models\Student;
+use App\Models\Exam;
 use App\Models\Subject;
+use Illuminate\Http\Request;
 
 class ResultController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
-        $results = Result::all();
+        $results = Result::with(['student', 'exam', 'subject'])->get();
         return view('backend.result.index', compact('results'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
         $students = Student::all();
         $exams = Exam::all();
         $subjects = Subject::all();
+
         return view('backend.result.create', compact('students', 'exams', 'subjects'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-        $data=$request->all();
-        Result::create($data);
-        return redirect()->route('results.index')->with('success', 'Result created successfully.');
+        $request->validate([
+            'student_id'      => 'required',
+            'exam_id'         => 'required',
+            'subject_id'      => 'required',
+            'marks_obtained'  => 'required|numeric',
+            'full_marks'      => 'required|numeric',
+            'pass_marks'      => 'required|numeric',
+            'grades'          => 'required',
+            'remarks'         => 'nullable',
+        ]);
+
+        Result::create($request->all());
+
+        return redirect()->route('results.index')->with('success', 'Result added successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit($id)
     {
-        //
+        $result = Result::findOrFail($id);
+        $students = Student::all();
+        $exams = Exam::all();
+        $subjects = Subject::all();
+
+        return view('backend.result.edit', compact('result', 'students', 'exams', 'subjects'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'student_id'      => 'required',
+            'exam_id'         => 'required',
+            'subject_id'      => 'required',
+            'marks_obtained'  => 'required|numeric',
+            'full_marks'      => 'required|numeric',
+            'pass_marks'      => 'required|numeric',
+            'grades'          => 'required',
+            'remarks'         => 'nullable',
+        ]);
+
+        $result = Result::findOrFail($id);
+        $result->update($request->all());
+
+        return redirect()->route('results.index')->with('success', 'Result updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy($id)
     {
-        //
-    }
+        $result = Result::findOrFail($id);
+        $result->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('results.index')->with('success', 'Result deleted successfully.');
     }
 }

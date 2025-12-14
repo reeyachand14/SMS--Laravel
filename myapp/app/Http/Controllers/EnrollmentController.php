@@ -9,68 +9,83 @@ use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
-        $enrollments = Enrollment::all();
+        $enrollments = Enrollment::with(['student', 'course'])->get();
         return view('backend.enrollment.index', compact('enrollments'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $isEdit = false;
+        $enrollment = null;
+        $students = Student::all();
+        $courses = Course::all();
+        
+        return view('backend.enrollment.create', compact('isEdit', 'enrollment', 'students', 'courses'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'student_id' => 'required|exists:students,id',
+            'course_id' => 'required|exists:courses,id',
+            'enrollment_year' => 'required|integer|min:2000|max:' . (date('Y') + 5),
+            'status' => 'required|in:active,passed,dropped'
+        ]);
+
+        // Convert YEAR to a full DATE format
+        $fullDate = $request->enrollment_year . '-01-01';
+
+        Enrollment::create([
+            'student_id' => $request->student_id,
+            'course_id' => $request->course_id,
+            'enrollment_year' => $fullDate,
+            'status' => $request->status
+        ]);
+
+        return redirect()->route('enrollments.index')->with('success', 'Enrollment created successfully.');
+    }
+
+    public function edit($id)
+    {
+        $enrollment = Enrollment::findOrFail($id);
+        $isEdit = true;
         $students = Student::all();
         $courses = Course::all();
 
-        return view('backend.enrollment.create', compact('students', 'courses'));
+        return view('backend.enrollment.create', compact('enrollment', 'isEdit', 'students', 'courses'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function update(Request $request, $id)
     {
-        //
-        $data = $request->all();
-        Enrollment::create($data);
-        return redirect()->route('enrollments.index')->with('success', 'Enrollement successful.');
+        $request->validate([
+            'student_id' => 'required|exists:students,id',
+            'course_id' => 'required|exists:courses,id',
+            'enrollment_year' => 'required|integer|min:2000|max:' . (date('Y') + 5),
+            'status' => 'required|in:active,passed,dropped'
+        ]);
+
+        $enrollment = Enrollment::findOrFail($id);
+
+        // Convert YEAR to full DATE
+        $fullDate = $request->enrollment_year . '-01-01';
+
+        $enrollment->update([
+            'student_id' => $request->student_id,
+            'course_id' => $request->course_id,
+            'enrollment_year' => $fullDate,
+            'status' => $request->status
+        ]);
+
+        return redirect()->route('enrollments.index')->with('success', 'Enrollment updated successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function destroy($id)
     {
-        //
-    }
+        $enrollment = Enrollment::findOrFail($id);
+        $enrollment->delete();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('enrollments.index')->with('success', 'Enrollment deleted successfully.');
     }
 }

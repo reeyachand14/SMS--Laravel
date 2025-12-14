@@ -7,65 +7,66 @@ use App\Models\Course;
 
 class CourseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
         $courses = Course::all();
         return view('backend.course.index', compact('courses'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
-        return view('backend.course.create');
+        $isEdit = false;
+        $course = null;
+        return view('backend.course.create', compact('isEdit', 'course'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-        $data=$request->all();
-        Course::create($data);
+        $request->validate([
+            'course_name' => 'required',
+            'course_code' => 'required|unique:courses',
+            'duration_year' => 'required'
+        ]);
+
+        Course::create([
+            'course_name' => $request->course_name,
+            'course_code' => $request->course_code,
+            'duration_year' => $request->duration_year,
+        ]);
+
         return redirect()->route('courses.index')->with('success', 'Course created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit($id)
     {
-        //
+        $course = Course::findOrFail($id);
+        $isEdit = true;
+        return view('backend.course.create', compact('course', 'isEdit'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'course_name' => 'required',
+            'course_code' => 'required|unique:courses,course_code,' . $id,
+            'duration_year' => 'required'
+        ]);
+
+        $course = Course::findOrFail($id);
+        $course->update([
+            'course_name' => $request->course_name,
+            'course_code' => $request->course_code,
+            'duration_year' => $request->duration_year,
+        ]);
+
+        return redirect()->route('courses.index')->with('success', 'Course updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy($id)
     {
-        //
-    }
+        $course = Course::findOrFail($id);
+        $course->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('courses.index')->with('success', 'Course deleted successfully.');
     }
 }

@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Exam extends Model
 {
-    //
     use HasFactory;
 
     protected $fillable = [
@@ -16,9 +15,14 @@ class Exam extends Model
         'exam_year',
         'exam_term',
         'start_date',
-        'end_date',
-
+        'end_date'
     ];
+
+    protected $casts = [
+        'start_date' => 'date',
+        'end_date' => 'date',
+    ];
+
     public function course()
     {
         return $this->belongsTo(Course::class, 'course_id');

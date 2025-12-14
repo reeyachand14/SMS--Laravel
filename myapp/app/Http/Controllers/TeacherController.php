@@ -7,66 +7,42 @@ use App\Models\Teacher;
 
 class TeacherController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
         $teachers = Teacher::all();
         return view('backend.teacher.index', compact('teachers'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
         return view('backend.teacher.create');
-
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-        $data=$request->all();
-        Teacher::create($data);
+        Teacher::create($request->all());
         return redirect()->route('teachers.index')->with('success', 'Teacher created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit($teacher_code)
     {
-        //
+        $teacher = Teacher::where('teacher_code', $teacher_code)->firstOrFail();
+        return view('backend.teacher.create', compact('teacher'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, $teacher_code)
     {
-        //
+        $teacher = Teacher::where('teacher_code', $teacher_code)->firstOrFail();
+        $teacher->update($request->all());
+
+        return redirect()->route('teachers.index')->with('success', 'Teacher updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy($teacher_code)
     {
-        //
-    }
+        $teacher = Teacher::where('teacher_code', $teacher_code)->firstOrFail();
+        $teacher->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('teachers.index')->with('success', 'Teacher deleted successfully.');
     }
 }

@@ -2,73 +2,85 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Exam;
 use App\Models\Course;
+use App\Models\Exam;
 use Illuminate\Http\Request;
 
 class ExamController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
-        $exams = Exam::all();
+        $exams = Exam::with('course')->get();
         return view('backend.exam.index', compact('exams'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $isEdit = false;
+        $exam = null;
         $courses = Course::all();
-
-        return view('backend.exam.create', compact('courses'));
+        return view('backend.exam.create', compact('isEdit', 'exam', 'courses'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-        $data=$request->all();
-        Exam::create($data);
+        $request->validate([
+            'course_id' => 'required|exists:courses,id',
+            'exam_name' => 'required|string|max:255',
+            'exam_year' => 'required|integer|min:2000|max:' . (date('Y') + 5),
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date'
+        ]);
+
+        Exam::create([
+            'course_id' => $request->course_id,
+            'exam_name' => $request->exam_name,
+            'exam_year' => $request->exam_year,
+            'exam_term' => $request->exam_term,   // Default Term
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date
+        ]);
+
         return redirect()->route('exams.index')->with('success', 'Exam created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit($id)
     {
-        //
+        $isEdit = true;
+        $exam = Exam::findOrFail($id);
+        $courses = Course::all();
+        return view('backend.exam.create', compact('isEdit', 'exam', 'courses'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'course_id' => 'required|exists:courses,id',
+            'exam_name' => 'required|string|max:255',
+            'exam_year' => 'required|integer|min:2000|max:' . (date('Y') + 5),
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date'
+        ]);
+
+        $exam = Exam::findOrFail($id);
+
+        $exam->update([
+            'course_id' => $request->course_id,
+            'exam_name' => $request->exam_name,
+            'exam_year' => $request->exam_year,
+            'exam_term' => $request->exam_term,   // ✅ FIX ADDED HERE
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date
+        ]);
+
+        return redirect()->route('exams.index')->with('success', 'Exam updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy($id)
     {
-        //
-    }
+        $exam = Exam::findOrFail($id);
+        $exam->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('exams.index')->with('success', 'Exam deleted successfully.');
     }
 }

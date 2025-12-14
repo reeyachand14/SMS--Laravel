@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Result extends Model
 {
-    //
     use HasFactory;
 
     protected $fillable = [
@@ -19,16 +18,18 @@ class Result extends Model
         'pass_marks',
         'grades',
         'remarks',
-
     ];
+
     public function student()
     {
         return $this->belongsTo(Student::class, 'student_id');
     }
+
     public function exam()
     {
         return $this->belongsTo(Exam::class, 'exam_id');
     }
+
     public function subject()
     {
         return $this->belongsTo(Subject::class, 'subject_id');

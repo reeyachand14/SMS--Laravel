@@ -2,29 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Auth; 
-// use Illuminate\Container\Attributes\Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\User;
 
 class AuthController extends Controller
 {
-    //login function
+    // Show Login Page
     public function login()
     {
         return view('auth.login');
     }
 
+    // Login Submit
     public function loginSubmit(Request $request)
     {
-        // Authentication logic here
         $request->validate([
-            'email' => 'required|email',
+            'email'    => 'required|email',
             'password' => 'required|min:6',
         ]);
 
         if (Auth::attempt($request->only('email', 'password'))) {
-            // Authentication passed...
             $request->session()->regenerate();
             return redirect()->intended('dashboard');
         }
@@ -34,38 +32,37 @@ class AuthController extends Controller
         ]);
     }
 
-    // signup function
+    // Show Signup Page
     public function signup()
     {
         return view('auth.signup');
     }
 
+    // Signup Submit
     public function signupSubmit(Request $request)
     {
-
         $request->validate([
             'username' => 'required|string|unique:users,username',
-            'email' => 'required|email|unique:users,email',
+            'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:6',
         ]);
-
 
         User::create([
             'username' => $request->username,
             'email'    => $request->email,
-            'password' => $request->password, // gets auto-hashed
+            'password' => $request->password, // auto-hashed by mutator
         ]);
 
         return redirect()->route('login')->with('success', 'Account created successfully. Please login.');
-    }   
+    }
 
-    // logout function
+    // Logout
     public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->intended('login');
+        return redirect()->route('login');
     }
 }
